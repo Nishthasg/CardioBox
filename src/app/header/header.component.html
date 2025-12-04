@@ -1,0 +1,32 @@
+<div class="d-flex p-3 header justify-content-between align-items-center" [class.scrolled]="scrolled">
+    <div class="mx-5">
+        <img src="assets/images/logo.png" alt="Logo">
+    </div>
+    <!-- For Desktop view -->
+    <div class="nav-list text-white d-none d-lg-flex gap-4 mt-3 mx-lg-5">
+         <a routerLink="/">Home</a>
+        <a routerLink="/" fragment="about">About Us</a>
+        <a routerLink="/" fragment="training">Personal Training</a>
+        <a routerLink="/" fragment="classes">Classes</a>
+        <a routerLink="/" fragment="merchandise">Merchandise</a>
+        <a>Testimonials</a>
+        <a routerLink="/" fragment="gallery">Gallery</a>
+        <a routerLink="/" fragment="contact">Contact Us</a>
+    </div>
+    <!-- For Mobile view -->
+    <div *ngIf="sidebar" class="mobile-menu d-flex flex-column d-lg-none text-white text-center gap-5" [class.open]="sidebar">
+        <a routerLink="/" (click)="toggleSidebar()">Home</a>
+        <a routerLink="/" fragment="about" (click)="toggleSidebar()">About Us</a>
+        <a routerLink="/" fragment="training" (click)="toggleSidebar()">Personal Training</a>
+        <a routerLink="/" fragment="classes" (click)="toggleSidebar()">Classes</a>
+        <a routerLink="/" fragment="merchandise" (click)="toggleSidebar()">Merchandise</a>
+        <a (click)="toggleSidebar()">Testimonials</a>
+        <a routerLink="/" fragment="gallery" (click)="toggleSidebar()">Gallery</a>
+        <a routerLink="/" fragment="contact" (click)="toggleSidebar()">Contact Us</a>
+    </div> 
+    <div class="mt-2 icons">
+        <i class="bi bi-list text-white d-lg-none fs-1" (click)="toggleSidebar()" *ngIf="!sidebar"></i>
+        <i class="bi bi-x-lg text-white d-lg-none fs-1" (click)="toggleSidebar()" *ngIf="sidebar"></i>
+    </div>
+</div>
+
